@@ -1,27 +1,46 @@
 package org.example;
 
-import java.util.List;
+import java.util.*;
+
 import org.example.collection.ListExample;
 import org.example.collection.MapExample;
 import org.example.collection.SetExample;
+
+import java.util.List;
 import org.example.model.User;
 
 public class App {
 
   public static void main(String[] args) {
-    ListExample listExample = new ListExample();
-    listExample.showExample();
-
-    SetExample setExample = new SetExample();
-    setExample.showExample();
-
-    MapExample mapExample = new MapExample();
-    mapExample.showExample();
-
     // Создание тестовых данных для решения задач
     List<User> testUsers = CollectionTasks.createTestUsers();
     System.out.println("Тестовые данные: " + testUsers);
+      System.out.println("\n=== ПОЛЬЗОВАТЕЛИ СТАРШЕ 27 ЛЕТ ===");
+      Map<String, Integer> olderUsers = OldestPeople(testUsers);
+      System.out.println("Результат: " + olderUsers);
 
+      User oldest = Oldest(testUsers);
+      System.out.println("Самый старший: " + oldest.getName() + " (" + oldest.getAge() + " лет)");
+
+      User youngest = Younger(testUsers);
+      System.out.println("Самый младший: " + youngest.getName() + " (" + youngest.getAge() + " лет)");
+
+      Map<Long, String> Emailss = Emails(testUsers);
+      System.out.println("Результат: " + Emailss);
+
+      Map<Character, Integer> letterCount = FirChar(testUsers);
+      System.out.println("Количество пользователей по первой букве:");
+
+
+      for (Map.Entry<Character, Integer> entry : letterCount.entrySet()) {
+          System.out.println(entry.getKey() + ": " + entry.getValue() + " пользователь(ей)");
+      }
+      boolean hasAnna = SameName(testUsers, "Анна");
+      System.out.println("Есть пользователь с именем Анна: " + hasAnna);
+
+      Set<Integer> UniqueAges = Ages(testUsers);
+      System.out.println("Уникальные возраста: " + UniqueAges);
+      System.out.println("Сумма всех возрастов = " + SummAges(testUsers));
     /*
 
       ==== Задачи ===
@@ -51,4 +70,77 @@ public class App {
 
      */
   }
+    public static Map<String, Integer> OldestPeople(List<User> users) {
+        Map<String, Integer> result = new HashMap<>();
+        for (User user : users) {
+            if (user.getAge() > 27) {
+                result.put(user.getName(), user.getAge());
+            }
+        }
+        return result;
+    }
+    public static Map<Long, String> Emails(List<User> users) {
+        Map<Long, String> result = new HashMap<>();
+        for (User user : users) {
+            if (user.getEmail() != null) {
+                result.put(user.getId(), user.getEmail());
+            }
+        }
+        return result;
+    }
+    public static Set<Integer> Ages(List<User> users) {
+        Set<Integer> Unique = new HashSet<>();
+        for (User user : users) {
+            if (user.getEmail() != null) {
+                Unique.add(user.getAge());
+            }
+        }
+        return Unique;
+    }
+    public static int SummAges(List<User> users) {
+       int AgesToSumm = 0;
+        for (User user : users) {
+            if (user.getEmail() != null) {
+                AgesToSumm += user.getAge();
+            }
+        }
+        return AgesToSumm;
+    }
+    public static boolean SameName(List<User> users, String name) {
+        for (User user : users) {
+            if (user.getName().equals(name)) {
+                return true;
+            }
+        }
+        return false;
+    }
+    public static Map<Character, Integer> FirChar(List<User> users) {
+        Map<Character, Integer> result = new HashMap<>();
+        for (User user : users) {
+            if (user.getEmail() != null && !user.getName().isEmpty()) {
+                char firstLetter = user.getName().charAt(0);
+                result.put(firstLetter, result.getOrDefault(firstLetter, 0) + 1);
+            }
+        }
+        return result;
+    }
+
+    public static User Younger(List<User> users) {
+        User youngest = users.get(0);
+        for (User user : users) {
+            if (user.getAge() < youngest.getAge()) {
+                youngest = user;
+            }
+        }
+        return youngest;
+    }
+    public static User Oldest(List<User> users) {
+        User oldest = users.get(0);
+        for (User user : users) {
+            if (user.getAge() > oldest.getAge()) {
+                oldest = user;
+            }
+        }
+        return oldest;
+    }
 }
