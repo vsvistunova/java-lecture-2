@@ -21,19 +21,23 @@ public class App {
 //    MapExample mapExample = new MapExample();
 //    mapExample.showExample();
         // Создание тестовых данных для решения задач
-        while (true){
         List<User> testUsers = createTestUsers();
-        Scanner scanner = new Scanner(System.in);
-        System.out.println("Введите 0 чтобы получить Тестовые данные");
-        System.out.println("Введите 1 чтобы получить пользователей старше 27");
-        System.out.println("Введите 2 чтобы получить самого младшего и старшего");
-        System.out.println("Введите 3 чтобы найти пользователя по email");
-        System.out.println("Введите 4 чтобы получить пользователей c определенной буквой в имени");
-        System.out.println("Введите 5 чтобы найти существует ли пользователь с конкретным именем");
-        System.out.println("Введите 6 чтобы вернуть Set<Integer> с возрастами всех пользователей без повторений");
-        System.out.println("Введите 7 чтобы найти сумму возрастов всех пользователей");
-        System.out.println("Введите ' ' чтобы выйти из программы");
-        String enter = scanner.nextLine();
+        outPrinting(testUsers);
+
+    }
+    public static void outPrinting(List<User> testUsers){
+        while (true){
+            System.out.println("Введите 0 чтобы получить Тестовые данные");
+            System.out.println("Введите 1 чтобы получить пользователей старше 27");
+            System.out.println("Введите 2 чтобы получить самого младшего и старшего");
+            System.out.println("Введите 3 чтобы найти пользователя по email");
+            System.out.println("Введите 4 чтобы получить пользователей c определенной буквой в имени");
+            System.out.println("Введите 5 чтобы найти существует ли пользователь с конкретным именем");
+            System.out.println("Введите 6 чтобы вернуть Set<Integer> с возрастами всех пользователей без повторений");
+            System.out.println("Введите 7 чтобы найти сумму возрастов всех пользователей");
+            System.out.println("Введите ' ' чтобы выйти из программы");
+            Scanner scanner = new Scanner(System.in);
+            String enter = scanner.nextLine();
             switch (enter) {
                 case "0":
                     System.out.println("Тестовые данные: " + testUsers);
