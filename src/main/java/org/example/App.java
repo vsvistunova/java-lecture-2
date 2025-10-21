@@ -1,22 +1,21 @@
 package org.example;
 
-import java.util.List;
-import org.example.collection.ListExample;
-import org.example.collection.MapExample;
-import org.example.collection.SetExample;
 import org.example.model.User;
+import org.example.util.CompletedTasks;
+
+import java.util.List;
 
 public class App {
 
   public static void main(String[] args) {
-    ListExample listExample = new ListExample();
-    listExample.showExample();
-
-    SetExample setExample = new SetExample();
-    setExample.showExample();
-
-    MapExample mapExample = new MapExample();
-    mapExample.showExample();
+//    ListExample listExample = new ListExample();
+//    listExample.showExample();
+//
+//    SetExample setExample = new SetExample();
+//    setExample.showExample();
+//
+//    MapExample mapExample = new MapExample();
+//    mapExample.showExample();
 
     // Создание тестовых данных для решения задач
     List<User> testUsers = CollectionTasks.createTestUsers();
@@ -50,5 +49,15 @@ public class App {
       7. Найти сумму возрастов всех пользователей.
 
      */
+
+    System.out.println("Старше 27: " + CompletedTasks.findAllUsersOlderThan(testUsers, 27));
+    System.out.println("Самый старший: " + CompletedTasks.findOldestUser(testUsers));
+    System.out.println("Самый младший: " + CompletedTasks.findYoungestUser(testUsers));
+    System.out.println("anna@mail.com: " + CompletedTasks.findUserByEmail(testUsers, "anna@mail.com"));
+    System.out.println("Первая буква имени = количество пользователей: " + CompletedTasks.groupUsersByFirstLetter(testUsers));
+    System.out.println("Пользователь с именем Анна существует: " + CompletedTasks.containsUserWithName(testUsers, "Анна"));
+    System.out.println("Все возраста: " + CompletedTasks.getAllUsersAges(testUsers));
+    System.out.println("Сумма возрастов: " + CompletedTasks.getSumOfUsersAges(testUsers));
   }
+
 }
